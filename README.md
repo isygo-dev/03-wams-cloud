@@ -38,13 +38,16 @@
 
 - Run Docker desktop
 - Build images
+
 ```bash
 docker build -f .\09-docker\cloud-config.Dockerfile -t cloud/config-serv .
 docker build -f .\09-docker\cloud-discovery.Dockerfile -t cloud/discovery-serv .
 docker build -f .\09-docker\cloud-gateway.Dockerfile -t cloud/gateway-serv .
 ```
+
 - Copy config files under <YOUR-VOLUME>:\docker\volumes\cloud\config-data
 - Run docker compose
+
 ```bash
 docker compose -f .\10-docker-compose\local\cloud-docker-compose.yml up
 ```
