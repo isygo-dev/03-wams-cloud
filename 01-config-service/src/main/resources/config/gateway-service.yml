@@ -12,6 +12,15 @@ eureka:
     serviceUrl:
       defaultZone: http://@eureka.instance.hostname@:@discovery.server.port@/eureka/
 
+app:
+  gateway:
+    rate-limit:
+      # Interim edge throttle on the public auth endpoints (per client IP, in-memory per gateway instance).
+      # Default rules live in RateLimitProperties; override the list here only to tune them.
+      enabled: true
+      # Number of trusted reverse proxies in front of the gateway (nginx = 1); 0 = ignore X-Forwarded-For.
+      trusted-proxies: 1
+
 camel:
   springboot:
     routes-include-pattern: file:camel/*.xml
