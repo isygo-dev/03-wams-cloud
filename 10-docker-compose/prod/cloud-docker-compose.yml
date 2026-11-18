@@ -12,6 +12,10 @@ services:
       retries: 20
     volumes:
       - config-data:/config:ro
+    environment:
+      # This tells the server to load its OWN config only from the classpath,
+      # excluding the default file:./config/ location.
+      - SPRING_CONFIG_LOCATION=optional:classpath:/
     networks:
       - cloud-net
     #environment:

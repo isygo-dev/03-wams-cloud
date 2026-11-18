@@ -3,26 +3,29 @@ server:
     max-swallow-size: -1
     max-http-form-post-size: -1
   port: @config.server.port@
+
 spring:
   servlet:
     multipart:
       enabled: true
       max-file-size: 30MB
       max-request-size: 30MB
+
   cloud:
-  #    config:
-  #      server:
-  #        git:
-  #          uri: https://github.com/${GIT_USER}/${GIT_REPO}.git
-  #          username: ${GIT_USER}
-  #          password: pasteyouraccesstoken
-  #          clone-on-start: true
-  #          default-label: ${GIT_BRANCH}
-  #          searchPaths: ${FOLDER_PATH}
+    config:
+      server:
+        native:
+          # Explicitly serve configs from the "config" folder.
+          # The folder name stays "config", but the server itself no longer
+          # loads application.yml from it (because of SPRING_CONFIG_LOCATION).
+          search-locations: classpath:/config/,optional:file:./config/
+
   hazelcast:
     config: classpath:cache/hazelcast.xml
+
   profiles:
     active: native
+
 management:
   endpoints:
     web:
