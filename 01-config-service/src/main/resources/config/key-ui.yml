@@ -145,6 +145,7 @@ app:
   kms:
     builder:
       # Shared by key-service, identity-service and key-ui. Inject from the environment, never commit it.
+      # Env var : KMS_BUILDER_SERVICE_KEY=your-secret-key
       service-key: ${KMS_BUILDER_SERVICE_KEY:}
   quartz:
     password:
