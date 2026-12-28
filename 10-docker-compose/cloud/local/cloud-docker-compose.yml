@@ -1,6 +1,5 @@
 services:
   config-service:
-    container_name: config-service
     image: ${CONFIG_IMAGE}
     ports:
       - "${CONFIG_PORT}:${CONFIG_PORT}"
@@ -10,8 +9,9 @@ services:
       interval: 10s
       timeout: 3s
       retries: 20
+      start_period: 60s
     volumes:
-      - config-data:/config:ro
+      - C:/docker/volumes/cloud/config-data:/config:ro
     environment:
       # This tells the server to load its OWN config only from the classpath,
       # excluding the default file:./config/ location.
@@ -22,7 +22,6 @@ services:
     #  - SPRING_PROFILES_ACTIVE=development
 
   discovery-service:
-    container_name: discovery-service
     image: ${DISCOVERY_IMAGE}
     depends_on:
       config-service:
@@ -35,15 +34,15 @@ services:
       interval: 10s
       timeout: 3s
       retries: 20
+      start_period: 60s
     volumes:
-      - discovery-data:/discovery:ro
+      - C:/docker/volumes/cloud/discovery-data:/discovery:ro
     networks:
       - cloud-net
     #environment:
     #  - SPRING_PROFILES_ACTIVE=development
 
   gateway-service:
-    container_name: gateway-service
     image: ${GATEWAY_IMAGE}
     depends_on:
       config-service:
@@ -58,17 +57,13 @@ services:
       interval: 10s
       timeout: 3s
       retries: 20
+      start_period: 60s
     volumes:
-      - gateway-data:/gateway:ro
+      - C:/docker/volumes/cloud/gateway-data:/gateway:ro
     networks:
       - cloud-net
     #environment:
     #  - SPRING_PROFILES_ACTIVE=development
-
-volumes:
-  config-data:
-  discovery-data:
-  gateway-data:
 
 networks:
   cloud-net:

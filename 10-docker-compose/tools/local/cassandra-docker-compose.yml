@@ -1,0 +1,17 @@
+services:
+  cassandra:
+    image: cassandra:latest
+    ports:
+      - "127.0.0.1:9042:9042"
+    restart: unless-stopped
+    environment:
+      CASSANDRA_USER: ${CASSANDRA_USER:?Set CASSANDRA_USER in the environment}
+      CASSANDRA_PASSWORD: ${CASSANDRA_PASSWORD:?Set CASSANDRA_PASSWORD in the environment}
+    volumes:
+      - C:/docker/volumes/local/cassandra:/var/lib/cassandra
+    networks:
+      - tools-net
+
+networks:
+  tools-net:
+    driver: bridge
