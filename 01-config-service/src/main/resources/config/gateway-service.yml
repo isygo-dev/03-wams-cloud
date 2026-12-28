@@ -55,6 +55,14 @@ spring:
         locator:
           enabled: true
       routes:
+        # The KMS token builder is reserved to internal services: never exposed through the gateway.
+        - id: deny-token-builder
+          uri: no://op
+          order: -1
+          predicates:
+            - Path=/*/api/v1/private/token/builder
+          filters:
+            - SetStatus=404
         - id: identity-management-service
           uri: lb://identity-service
           predicates:

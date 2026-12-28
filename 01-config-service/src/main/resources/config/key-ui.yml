@@ -142,6 +142,10 @@ management:
       probability: 1.0
 
 app:
+  kms:
+    builder:
+      # Shared by key-service, identity-service and key-ui. Inject from the environment, never commit it.
+      service-key: ${KMS_BUILDER_SERVICE_KEY:}
   quartz:
     password:
       check-period-day: 1
