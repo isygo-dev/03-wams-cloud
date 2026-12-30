@@ -19,12 +19,12 @@ services:
     restart: unless-stopped
 
     environment:
-      AI_STOR_USER: ${AI_STOR_USER:?Set AI_STOR_USER}
-      AI_STOR_PASSWORD: ${AI_STOR_PASSWORD:?Set AI_STOR_PASSWORD}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
 
     volumes:
       - minio-data:/data
-      - ./minio.license:/minio.license:ro
+      - /opt/isygo/aistor/minio.license:/minio.license:ro
 
     networks:
       isygo-net:

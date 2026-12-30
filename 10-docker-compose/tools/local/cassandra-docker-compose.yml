@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:9042:9042"
+      - "192.168.100.2:9042:9042"
 
     environment:
       CASSANDRA_CLUSTER_NAME: isygo-cluster
@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:5051:3000"
+      - "192.168.100.2:5051:3000"
 
     environment:
       LOGIN: ${DBGATE_LOGIN:?Set DBGATE_LOGIN}

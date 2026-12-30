@@ -8,10 +8,10 @@ services:
 
     ports:
       # Web interface accessible from Windows
-      - "127.0.0.1:1080:1080"
+      - "192.168.100.2:1080:1080"
 
       # SMTP accessible from Windows if needed
-      - "127.0.0.1:1025:1025"
+      - "192.168.100.2:1025:1025"
 
     environment:
       TZ: Africa/Tunis
