@@ -19,8 +19,6 @@ node_modules/
 
 /.run/
 
-**/package.json
-**/package-lock.json
 **/tsconfig.json
 **/types.d.ts
 **/vite.config.ts
