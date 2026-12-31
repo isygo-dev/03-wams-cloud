@@ -40,9 +40,52 @@
 - Build images
 
 ```bash
-docker build -f .\09-docker\cloud-config.Dockerfile -t cloud/config-serv .
-docker build -f .\09-docker\cloud-discovery.Dockerfile -t cloud/discovery-serv .
-docker build -f .\09-docker\cloud-gateway.Dockerfile -t cloud/gateway-serv .
+docker build -f .\09-docker\multistage\cloud-config.Dockerfile -t cloud/config-serv .
+docker build -f .\09-docker\multistage\cloud-discovery.Dockerfile -t cloud/discovery-serv .
+docker build -f .\09-docker\multistage\cloud-gateway.Dockerfile -t cloud/gateway-serv .
+```
+
+### 2. Save Docker image
+
+Create the deployment directory:
+
+```powershell
+mkdir D:\work\isygo-deployment -Force
+cd D:\work\isygo-deployment
+```
+
+Export the image:
+
+```powershell
+docker save -o cloud-config.tar cloud/config-serv:latest
+docker save -o cloud-discovery.tar cloud/discovery-serv:latest
+docker save -o cloud-gateway.tar cloud/gateway-serv:latest
+```
+
+### 3. Transfer image to Ubuntu
+
+Transfer the archive using SCP:
+
+```powershell
+scp .\cloud-config.tar isygo@192.168.100.2:/home/isygo/
+scp .\cloud-discovery.tar isygo@192.168.100.2:/home/isygo/
+scp .\cloud-gateway.tar isygo@192.168.100.2:/home/isygo/
+```
+
+### 4. Load Docker image on Ubuntu
+
+Connect to Ubuntu and execute:
+
+```bash
+docker load -i /home/isygo/cloud-config.tar
+docker load -i /home/isygo/cloud-discovery.tar
+docker load -i /home/isygo/cloud-gateway.tar
+```
+
+Verify the imported image:
+
+```bash
+docker images
 ```
 
 - Copy config files under <YOUR-VOLUME>:\docker\volumes\cloud\config-data

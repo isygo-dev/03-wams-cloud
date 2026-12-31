@@ -1,25 +1,25 @@
 services:
+
   config-service:
     image: ${CONFIG_IMAGE}
     ports:
-      - "${CONFIG_PORT}:${CONFIG_PORT}"
+      - "192.168.100.2:${CONFIG_PORT}:${CONFIG_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://config-service:8088/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://config-service:8088/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - config-data:/config:ro
+      - /opt/isygo/config/config-service:/config:rw
     environment:
       # This tells the server to load its OWN config only from the classpath,
       # excluding the default file:./config/ location.
       - SPRING_CONFIG_LOCATION=optional:classpath:/
+      # - SPRING_PROFILES_ACTIVE=development
     networks:
-      - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
+      - isygo-net
 
   discovery-service:
     image: ${DISCOVERY_IMAGE}
@@ -27,20 +27,20 @@ services:
       config-service:
         condition: service_healthy
     ports:
-      - "${DISCOVERY_PORT}:${DISCOVERY_PORT}"
+      - "192.168.100.2:${DISCOVERY_PORT}:${DISCOVERY_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://discovery-service:8061/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://discovery-service:8061/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - discovery-data:/discovery:ro
+      - /opt/isygo/config/discovery-service:/discovery:rw
     networks:
-      - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
+      - isygo-net
+    # environment:
+    #   - SPRING_PROFILES_ACTIVE=development
 
   gateway-service:
     image: ${GATEWAY_IMAGE}
@@ -50,26 +50,22 @@ services:
       discovery-service:
         condition: service_healthy
     ports:
-      - "${GATEWAY_PORT}:${GATEWAY_PORT}"
+      - "192.168.100.2:${GATEWAY_PORT}:${GATEWAY_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://gateway-service:8060/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://gateway-service:8060/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - gateway-data:/gateway:ro
+      - /opt/isygo/config/gateway-service:/gateway:rw
     networks:
-      - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
-
-volumes:
-  config-data:
-  discovery-data:
-  gateway-data:
+      - isygo-net
+    # environment:
+    #   - SPRING_PROFILES_ACTIVE=development
 
 networks:
-  cloud-net:
-    driver: bridge
+  isygo-net:
+    external: true
+    name: isygo-net

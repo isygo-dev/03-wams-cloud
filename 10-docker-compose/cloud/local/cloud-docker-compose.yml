@@ -1,25 +1,25 @@
 services:
+
   config-service:
     image: ${CONFIG_IMAGE}
     ports:
       - "${CONFIG_PORT}:${CONFIG_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://config-service:8088/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://config-service:8088/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - C:/docker/volumes/cloud/config-data:/config:ro
+      - ./config/config-service:/config:rw
     environment:
       # This tells the server to load its OWN config only from the classpath,
       # excluding the default file:./config/ location.
       - SPRING_CONFIG_LOCATION=optional:classpath:/
+      # - SPRING_PROFILES_ACTIVE=development
     networks:
       - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
 
   discovery-service:
     image: ${DISCOVERY_IMAGE}
@@ -30,17 +30,17 @@ services:
       - "${DISCOVERY_PORT}:${DISCOVERY_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://discovery-service:8061/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://discovery-service:8061/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - C:/docker/volumes/cloud/discovery-data:/discovery:ro
+      - ./config/discovery-service:/discovery:rw
     networks:
       - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
+    # environment:
+    #   - SPRING_PROFILES_ACTIVE=development
 
   gateway-service:
     image: ${GATEWAY_IMAGE}
@@ -53,18 +53,19 @@ services:
       - "${GATEWAY_PORT}:${GATEWAY_PORT}"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://gateway-service:8060/actuator/health" ]
+      test: ["CMD", "curl", "-f", "http://gateway-service:8060/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 20
       start_period: 60s
     volumes:
-      - C:/docker/volumes/cloud/gateway-data:/gateway:ro
+      - ./config/gateway-service:/gateway:rw
     networks:
       - cloud-net
-    #environment:
-    #  - SPRING_PROFILES_ACTIVE=development
+    # environment:
+    #   - SPRING_PROFILES_ACTIVE=development
 
 networks:
-  cloud-net:
-    driver: bridge
+  isygo-net:
+    external: true
+    name: isygo-net
