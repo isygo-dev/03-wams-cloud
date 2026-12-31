@@ -1,9 +1,10 @@
 services:
 
   config-service:
+    container_name: config-service
     image: ${CONFIG_IMAGE}
     ports:
-      - "${CONFIG_PORT}:${CONFIG_PORT}"
+      - "192.168.100.2:${CONFIG_PORT}:${CONFIG_PORT}"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://config-service:8088/actuator/health"]
@@ -12,22 +13,23 @@ services:
       retries: 20
       start_period: 60s
     volumes:
-      - ./config/config-service:/config:rw
+      - /opt/isygo/config/config-service:/app/config:rw
     environment:
       # This tells the server to load its OWN config only from the classpath,
       # excluding the default file:./config/ location.
       - SPRING_CONFIG_LOCATION=optional:classpath:/
       # - SPRING_PROFILES_ACTIVE=development
     networks:
-      - cloud-net
+      - isygo-net
 
   discovery-service:
+    container_name: discovery-service
     image: ${DISCOVERY_IMAGE}
     depends_on:
       config-service:
         condition: service_healthy
     ports:
-      - "${DISCOVERY_PORT}:${DISCOVERY_PORT}"
+      - "192.168.100.2:${DISCOVERY_PORT}:${DISCOVERY_PORT}"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://discovery-service:8061/actuator/health"]
@@ -36,13 +38,14 @@ services:
       retries: 20
       start_period: 60s
     volumes:
-      - ./config/discovery-service:/discovery:rw
+      - /opt/isygo/config/discovery-service:/discovery:rw
     networks:
-      - cloud-net
+      - isygo-net
     # environment:
     #   - SPRING_PROFILES_ACTIVE=development
 
   gateway-service:
+    container_name: gateway-service
     image: ${GATEWAY_IMAGE}
     depends_on:
       config-service:
@@ -50,7 +53,7 @@ services:
       discovery-service:
         condition: service_healthy
     ports:
-      - "${GATEWAY_PORT}:${GATEWAY_PORT}"
+      - "192.168.100.2:${GATEWAY_PORT}:${GATEWAY_PORT}"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://gateway-service:8060/actuator/health"]
@@ -59,9 +62,9 @@ services:
       retries: 20
       start_period: 60s
     volumes:
-      - ./config/gateway-service:/gateway:rw
+      - /opt/isygo/config/gateway-service:/gateway:rw
     networks:
-      - cloud-net
+      - isygo-net
     # environment:
     #   - SPRING_PROFILES_ACTIVE=development
 

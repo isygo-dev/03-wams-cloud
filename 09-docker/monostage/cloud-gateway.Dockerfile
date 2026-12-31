@@ -1,6 +1,8 @@
 FROM eclipse-temurin:17-jdk-alpine
 RUN apk add --no-cache curl
 
+WORKDIR /app
+
 # Copy built JAR and config directory from the builder stage
 ADD 03-gateway-service/target/*.jar service.jar
 

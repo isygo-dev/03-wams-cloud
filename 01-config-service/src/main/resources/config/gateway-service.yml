@@ -32,7 +32,8 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%X{traceId:-},%X{spanId:-}] ${LOG_LEVEL_PATTERN:-%5p} %m%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%X{traceId:-},%X{spanId:-}] ${LOG_LEVEL_PATTERN:-%5p} %m%n"
-  file: gateway.log
+  file:
+    name: gateway.log
 
 spring:
   hazelcast:
@@ -41,112 +42,115 @@ spring:
     ansi:
       enabled: always
 
+  cloud:
     gateway:
-      globalcors:
-        add-to-simple-url-handler-mapping: true
-        cors-configurations:
-          '[/**]':
-            allowedOrigins: "*"
-            allowedMethods: "*"
-            allowedHeaders: "*"
-      default-filters:
-        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
-      discovery:
-        locator:
-          enabled: true
-      routes:
-        # The KMS token builder is reserved to internal services: never exposed through the gateway.
-        - id: deny-token-builder
-          uri: no://op
-          order: -1
-          predicates:
-            - Path=/*/api/v1/private/token/builder
-          filters:
-            - SetStatus=404
-        - id: identity-management-service
-          uri: lb://identity-service
-          predicates:
-            - Path=/ims/**
-          filters:
-            - RewritePath=/ims/(?<path>.*), /$\{path}
-        - id: key-management-service
-          uri: lb://key-service
-          predicates:
-            - Path=/kms/**
-          filters:
-            - RewritePath=/kms/(?<path>.*), /$\{path}
-        - id: messaging-management-service
-          uri: lb://messaging-service
-          predicates:
-            - Path=/mms/**
-          filters:
-            - RewritePath=/mms/(?<path>.*), /$\{path}
-        - id: document-management-service
-          uri: lb://document-service
-          predicates:
-            - Path=/dms/**
-          filters:
-            - RewritePath=/dms/(?<path>.*), /$\{path}
-        - id: storage-management-service
-          uri: lb://storage-service
-          predicates:
-            - Path=/sms/**
-          filters:
-            - RewritePath=/sms/(?<path>.*), /$\{path}
-        - id: calendar-management-service
-          uri: lb://calendar-service
-          predicates:
-            - Path=/cms/**
-          filters:
-            - RewritePath=/cms/(?<path>.*), /$\{path}
-        - id: quiz-management-service
-          uri: lb://quiz-service
-          predicates:
-            - Path=/quiz/**
-          filters:
-            - RewritePath=/quiz/(?<path>.*), /$\{path}
-        - id: recruitment-management-service
-          uri: lb://recruitment-service
-          predicates:
-            - Path=/rpm/**
-          filters:
-            - RewritePath=/rpm/(?<path>.*), /$\{path}
-        - id: human-resources-management-service
-          uri: lb://human-resources-service
-          predicates:
-            - Path=/hrm/**
-          filters:
-            - RewritePath=/hrm/(?<path>.*), /$\{path}
-        - id: link-management-service
-          uri: lb://link-service
-          predicates:
-            - Path=/link/**
-          filters:
-            - RewritePath=/link/(?<path>.*), /$\{path}
-        - id: project-management-service
-          uri: lb://project-service
-          predicates:
-            - Path=/pms/**
-          filters:
-            - RewritePath=/pms/(?<path>.*), /$\{path}
-        - id: learning-management-service
-          uri: lb://learning-service
-          predicates:
-            - Path=/lms/**
-          filters:
-            - RewritePath=/lms/(?<path>.*), /$\{path}
-        - id: smekit-management-service
-          uri: lb://smekit-service
-          predicates:
-            - Path=/smekit/**
-          filters:
-            - RewritePath=/smekit/(?<path>.*), /$\{path}
-        - id: openapi
-          uri: http://localhost:${server.port}
-          predicates:
-            - Path=/v3/api-docs/**
-          filters:
-            - RewritePath=/v3/api-docs/(?<path>.*), /$\{path}/v3/api-docs
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            # The KMS token builder is reserved to internal services: never exposed through the gateway.
+            - id: deny-token-builder
+              uri: no://op
+              order: -1
+              predicates:
+                - Path=/*/api/v1/private/token/builder
+              filters:
+                - SetStatus=404
+            - id: identity-management-service
+              uri: lb://identity-service
+              predicates:
+                - Path=/ims/**
+              filters:
+                - RewritePath=/ims/(?<path>.*), /$\{path}
+            - id: key-management-service
+              uri: lb://key-service
+              predicates:
+                - Path=/kms/**
+              filters:
+                - RewritePath=/kms/(?<path>.*), /$\{path}
+            - id: messaging-management-service
+              uri: lb://messaging-service
+              predicates:
+                - Path=/mms/**
+              filters:
+                - RewritePath=/mms/(?<path>.*), /$\{path}
+            - id: document-management-service
+              uri: lb://document-service
+              predicates:
+                - Path=/dms/**
+              filters:
+                - RewritePath=/dms/(?<path>.*), /$\{path}
+            - id: storage-management-service
+              uri: lb://storage-service
+              predicates:
+                - Path=/sms/**
+              filters:
+                - RewritePath=/sms/(?<path>.*), /$\{path}
+            - id: calendar-management-service
+              uri: lb://calendar-service
+              predicates:
+                - Path=/cms/**
+              filters:
+                - RewritePath=/cms/(?<path>.*), /$\{path}
+            - id: quiz-management-service
+              uri: lb://quiz-service
+              predicates:
+                - Path=/quiz/**
+              filters:
+                - RewritePath=/quiz/(?<path>.*), /$\{path}
+            - id: recruitment-management-service
+              uri: lb://recruitment-service
+              predicates:
+                - Path=/rpm/**
+              filters:
+                - RewritePath=/rpm/(?<path>.*), /$\{path}
+            - id: human-resources-management-service
+              uri: lb://human-resources-service
+              predicates:
+                - Path=/hrm/**
+              filters:
+                - RewritePath=/hrm/(?<path>.*), /$\{path}
+            - id: link-management-service
+              uri: lb://link-service
+              predicates:
+                - Path=/link/**
+              filters:
+                - RewritePath=/link/(?<path>.*), /$\{path}
+            - id: project-management-service
+              uri: lb://project-service
+              predicates:
+                - Path=/pms/**
+              filters:
+                - RewritePath=/pms/(?<path>.*), /$\{path}
+            - id: learning-management-service
+              uri: lb://learning-service
+              predicates:
+                - Path=/lms/**
+              filters:
+                - RewritePath=/lms/(?<path>.*), /$\{path}
+            - id: smekit-management-service
+              uri: lb://smekit-service
+              predicates:
+                - Path=/smekit/**
+              filters:
+                - RewritePath=/smekit/(?<path>.*), /$\{path}
+            - id: openapi
+              uri: http://localhost:${server.port}
+              predicates:
+                - Path=/v3/api-docs/**
+              filters:
+                - RewritePath=/v3/api-docs/(?<path>.*), /$\{path}/v3/api-docs
 
 springdoc:
   swagger-ui:

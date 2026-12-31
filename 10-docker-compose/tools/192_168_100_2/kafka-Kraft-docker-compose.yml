@@ -2,7 +2,7 @@
 services:
   kafka:
     image: confluentinc/cp-kafka:7.4.0
-    container_name: isygo-kafka
+    container_name:  kafka
     hostname: kafka
     restart: unless-stopped
 

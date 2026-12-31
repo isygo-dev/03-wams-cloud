@@ -1,6 +1,7 @@
 services:
 
   config-service:
+    container_name: config-service
     image: ${CONFIG_IMAGE}
     ports:
       - "192.168.100.2:${CONFIG_PORT}:${CONFIG_PORT}"
@@ -12,7 +13,7 @@ services:
       retries: 20
       start_period: 60s
     volumes:
-      - /opt/isygo/config/config-service:/config:rw
+      - /opt/isygo/config/config-service:/app/config:rw
     environment:
       # This tells the server to load its OWN config only from the classpath,
       # excluding the default file:./config/ location.
@@ -22,6 +23,7 @@ services:
       - isygo-net
 
   discovery-service:
+    container_name: discovery-service
     image: ${DISCOVERY_IMAGE}
     depends_on:
       config-service:
@@ -43,6 +45,7 @@ services:
     #   - SPRING_PROFILES_ACTIVE=development
 
   gateway-service:
+    container_name: gateway-service
     image: ${GATEWAY_IMAGE}
     depends_on:
       config-service:

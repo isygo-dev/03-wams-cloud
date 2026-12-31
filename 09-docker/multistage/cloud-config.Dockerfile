@@ -9,7 +9,7 @@ COPY 01-config-service/profile ./profile
 COPY 01-config-service/src ./src
 
 # Build with profile 'build-docker' and skip tests
-RUN mvn clean package -Pbuild-docker -DskipTests
+RUN mvn clean package -Pbuild-docker,ddl-update -DskipTests
 
 # ----------- Stage 2: Run -----------
 
@@ -21,7 +21,7 @@ WORKDIR /app
 
 # Copy built JAR and config directory from the builder stage
 COPY --from=builder /build/target/*.jar service.jar
-COPY --from=builder /build/target/config /config
+COPY --from=builder /build/target/config/ /app/config/
 
 # Download docker-compose-wait
 ADD https://github.com/ufoscout/docker-compose-wait/releases/download/2.9.0/wait /wait

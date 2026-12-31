@@ -2,7 +2,7 @@
 services:
   maildev:
     image: maildev/maildev:3.0.0
-    container_name: isygo-maildev
+    container_name: maildev
     hostname: maildev
     restart: unless-stopped
 

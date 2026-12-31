@@ -2,8 +2,8 @@
 services:
   cassandra:
     image: cassandra:5.0
-    container_name: isygo-cassandra
-    hostname: isygo-cassandra
+    container_name:  cassandra
+    hostname: cassandra
     restart: unless-stopped
 
     ports:
@@ -32,7 +32,7 @@ services:
 
   dbgate:
     image: dbgate/dbgate:latest
-    container_name: isygo-dbgate
+    container_name: dbgate
     restart: unless-stopped
 
     ports:
@@ -44,8 +44,8 @@ services:
 
       CONNECTIONS: cassandra
 
-      LABEL_cassandra: ISYGO-Cassandra
-      SERVER_cassandra: isygo-cassandra
+      LABEL_cassandra: cassandra
+      SERVER_cassandra: cassandra
       PORT_cassandra: 9042
       USER_cassandra: ${CASSANDRA_USER:-cassandra}
       PASSWORD_cassandra: ${CASSANDRA_PASSWORD:?Set CASSANDRA_PASSWORD}

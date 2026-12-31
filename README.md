@@ -92,7 +92,12 @@ docker images
 - Run docker compose
 
 ```bash
-docker compose -f .\10-docker-compose\local\cloud-docker-compose.yml up
+docker compose --env-file .env -f cassandra-docker-compose.yml up -d --pull never
+docker compose --env-file .env -f postgres-docker-compose.yml up -d --pull never
+docker compose --env-file .env -f kafka-Kraft-docker-compose.yml up -d --pull never
+docker compose --env-file .env -f maildev-docker-compose.yml up -d --pull never
+docker compose --env-file .env -f storage-docker-compose.yml up -d --pull never
+docker compose --env-file .env -f cloud-docker-compose.yml up -d --pull never
 ```
 
 

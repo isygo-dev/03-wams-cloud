@@ -2,7 +2,7 @@
 services:
   aistor:
     image: quay.io/minio/aistor/minio:latest
-    container_name: isygo-aistor
+    container_name: aistor
 
     command:
       - server

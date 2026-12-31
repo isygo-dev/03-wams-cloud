@@ -2,7 +2,7 @@
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.4.0
-    container_name: isygo-zookeeper
+    container_name:  zookeeper
     hostname: zookeeper
     restart: unless-stopped
 
@@ -20,7 +20,7 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.4.0
-    container_name: isygo-kafka
+    container_name: kafka
     hostname: kafka
     restart: unless-stopped
 
